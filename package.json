@@ -37,14 +37,14 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@parcel/plugin": "^2.0.0",
+    "@parcel/plugin": "^2.16.4",
     "gray-matter": "^4.0.3"
   },
   "devDependencies": {
     "@parcel/config-default": "^2.16.4",
-    "oxfmt": "^0.63.0",
-    "oxlint": "^1.78.0",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
     "parcel": "^2.16.4",
-    "vitest": "^4.1.10"
+    "vitest": "^5.1.2"
   }
 }
