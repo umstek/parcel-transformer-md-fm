@@ -31,9 +31,10 @@ function markdownToModule(source) {
   const { orig: _orig, ...result } = matter(source);
 
   // Unlike JSON.parse, an object literal treats "__proto__" as a prototype
-  // setter. Emit computed properties so YAML keys stay ordinary own data
-  // properties, including in nested front-matter objects.
-  const serialized = JSON.stringify(result).replaceAll('"__proto__":', '["__proto__"]:');
+  // setter. Emit computed properties for complete property names (marked by
+  // `{` or `,`) so YAML keys stay ordinary own data properties, including in
+  // nested front-matter objects.
+  const serialized = JSON.stringify(result).replaceAll(/([,{])"__proto__":/g, '$1["__proto__"]:');
   return `module.exports = ${serialized};`;
 }
 

@@ -95,6 +95,12 @@ describe("markdownToModule", () => {
     expect(Object.getPrototypeOf(result.data.nested)).toBe(Object.prototype);
     expect({}.polluted).toBeUndefined();
   });
+
+  it("does not rewrite escaped quotes within other property names", () => {
+    const result = evaluateModule("---\n'prefix\"__proto__': true\n---\nBody");
+
+    expect(result.data).toEqual({ 'prefix"__proto__': true });
+  });
 });
 
 describe("transformer plugin object", () => {

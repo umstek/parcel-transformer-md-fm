@@ -11,5 +11,10 @@ console.log(
     readme,
     plain,
     prototype,
+    prototypeChecks: {
+      ownsProtoKey: Object.hasOwn(prototype.data, "__proto__"),
+      preservesPrototype: Object.getPrototypeOf(prototype.data) === Object.prototype,
+      avoidsGlobalPollution: {}.polluted === undefined,
+    },
   }),
 );

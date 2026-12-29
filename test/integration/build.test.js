@@ -94,10 +94,11 @@ describe("real parcel build (fixture consumer)", () => {
   });
 
   it("preserves __proto__ front-matter keys in the real bundle", () => {
-    const { prototype } = buildOutput;
-    expect(Object.hasOwn(prototype.data, "__proto__")).toBe(true);
-    expect(prototype.data.__proto__).toEqual({ polluted: true });
-    expect(Object.getPrototypeOf(prototype.data)).toBe(Object.prototype);
-    expect({}.polluted).toBeUndefined();
+    expect(buildOutput.prototype.data.__proto__).toEqual({ polluted: true });
+    expect(buildOutput.prototypeChecks).toEqual({
+      ownsProtoKey: true,
+      preservesPrototype: true,
+      avoidsGlobalPollution: true,
+    });
   });
 });
