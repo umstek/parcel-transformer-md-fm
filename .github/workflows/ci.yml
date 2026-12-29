@@ -2,9 +2,14 @@ name: CI
 
 on:
   push:
-    branches:
-      - master
-  pull_request:
+    branches: [master]
+    # Only documentation at the top level: nothing to check or deploy.
+    paths-ignore: ["*.md"]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
