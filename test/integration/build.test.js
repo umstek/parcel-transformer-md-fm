@@ -92,4 +92,12 @@ describe("real parcel build (fixture consumer)", () => {
     expect(buildOutput.plain.isEmpty).toBe(false);
     expect(buildOutput.plain.content).toContain("No front-matter here at all.");
   });
+
+  it("preserves __proto__ front-matter keys in the real bundle", () => {
+    const { prototype } = buildOutput;
+    expect(Object.hasOwn(prototype.data, "__proto__")).toBe(true);
+    expect(prototype.data.__proto__).toEqual({ polluted: true });
+    expect(Object.getPrototypeOf(prototype.data)).toBe(Object.prototype);
+    expect({}.polluted).toBeUndefined();
+  });
 });

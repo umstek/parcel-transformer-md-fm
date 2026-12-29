@@ -29,7 +29,12 @@ function markdownToModule(source) {
   // Drop `orig` (the raw Buffer of the whole file); every other gray-matter
   // field is JSON-serializable and kept as-is.
   const { orig: _orig, ...result } = matter(source);
-  return `module.exports = ${JSON.stringify(result)};`;
+
+  // Unlike JSON.parse, an object literal treats "__proto__" as a prototype
+  // setter. Emit computed properties so YAML keys stay ordinary own data
+  // properties, including in nested front-matter objects.
+  const serialized = JSON.stringify(result).replaceAll('"__proto__":', '["__proto__"]:');
+  return `module.exports = ${serialized};`;
 }
 
 const transformer = new Transformer({

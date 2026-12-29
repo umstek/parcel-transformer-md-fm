@@ -72,6 +72,29 @@ describe("markdownToModule", () => {
     expect(result.content).toContain("\\backslash\\");
     expect(result.content).toContain("``` code fences");
   });
+
+  it("preserves __proto__ keys as data without changing object prototypes", () => {
+    const result = evaluateModule(
+      [
+        "---",
+        "__proto__:",
+        "  polluted: true",
+        "nested:",
+        "  __proto__:",
+        "    inherited: true",
+        "---",
+        "Body",
+      ].join("\n"),
+    );
+
+    expect(Object.hasOwn(result.data, "__proto__")).toBe(true);
+    expect(result.data.__proto__).toEqual({ polluted: true });
+    expect(Object.getPrototypeOf(result.data)).toBe(Object.prototype);
+    expect(Object.hasOwn(result.data.nested, "__proto__")).toBe(true);
+    expect(result.data.nested.__proto__).toEqual({ inherited: true });
+    expect(Object.getPrototypeOf(result.data.nested)).toBe(Object.prototype);
+    expect({}.polluted).toBeUndefined();
+  });
 });
 
 describe("transformer plugin object", () => {
