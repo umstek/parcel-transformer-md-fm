@@ -27,7 +27,7 @@
     "node": ">=20",
     "parcel": "^2.0.0"
   },
-  "packageManager": "pnpm@11.18.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "ci-gpr": "node scripts/prepare-gpr.js",
     "format": "oxfmt .",
@@ -42,8 +42,8 @@
   },
   "devDependencies": {
     "@parcel/config-default": "^2.16.4",
-    "oxfmt": "^0.63.0",
-    "oxlint": "^1.95.0",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
     "parcel": "^2.16.4",
     "vitest": "^5.1.2"
   }
